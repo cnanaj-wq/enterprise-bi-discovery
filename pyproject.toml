@@ -7,7 +7,11 @@ authors = [
     { name = "Cedric NANA", email = "270773781+cnanaj-wq@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "google-cloud-bigquery>=3.47.2",
+    "pillow>=13.0.0",
+    "sqlglot>=30.40.0",
+]
 
 [build-system]
 requires = ["uv_build>=0.12.23,<0.13.0"]
