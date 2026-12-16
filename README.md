@@ -154,17 +154,6 @@ uv run pre-commit run --all-files
 
 Les hooks locaux couvrent notamment Ruff, Pytest et Gitleaks. Des tests unitaires valident le modèle de métadonnées, les contrats de découverte et le parser SQL. Une intégration CI/CD reste à industrialiser.
 
-## Sécurité et limites
-
-- Collecte en lecture seule des métadonnées et statistiques techniques ; aucune requête métier lancée par les collecteurs BigQuery actuels.
-- Les données brutes et normalisées, logs et rapports locaux sont exclus du suivi Git par défaut.
-- Pas de conservation du SQL complet des jobs ni des adresses e-mail des utilisateurs dans l'export des jobs actuel.
-- Les noms d'objets, projets, dépendances et identifiants restent des métadonnées potentiellement sensibles. N'utiliser que des exemples synthétiques ou explicitement autorisés dans le dépôt public.
-- Un statut de collecte complet s'applique au périmètre et aux droits de collecte ; il ne signifie pas que tous les flux de l'entreprise ont été identifiés.
-- Le lineage actuel est essentiellement au niveau table/vue. Les usages dynamiques, fonctions, scripts externes et dépendances au niveau colonne nécessitent des traitements complémentaires.
-- L'historique des jobs permet d'observer les fréquences, pas de confirmer une planification configurée. Les agrégats excluent les parents/SCRIPT identifiés pour limiter le double comptage. Les statistiques absentes ne sont pas assimilées à zéro.
-- Ce démonstrateur n'est pas une solution prête à déployer en production.
-
 ## Feuille de route
 
 | Composant | État |
