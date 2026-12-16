@@ -1,0 +1,30 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: Ruff - Static Analysis
+        entry: uv run --locked ruff check .
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: ruff-format
+        name: Ruff - Format Validation
+        entry: uv run --locked ruff format --check .
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: pytest
+        name: Pytest - Unit Tests
+        entry: uv run --locked pytest tests/unit -q
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: gitleaks
+        name: Gitleaks - Secret Detection
+        entry: gitleaks git --pre-commit --staged --redact
+        language: system
+        pass_filenames: false
+        always_run: true

@@ -1,0 +1,48 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.tfstate
+*.tfstate.*
+credentials.json
+service-account*.json
+/config/local/
+/config/secrets/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Confidential metadata and audit outputs
+/data/raw/
+/data/normalized/
+/data/curated/
+/logs/
+/reports/
+/docs/results/
+/docs/screenshots/
+
+# Terraform
+.terraform/
+
