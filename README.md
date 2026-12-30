@@ -12,6 +12,14 @@ L'objectif : partir des métadonnées et de l'historique technique disponibles p
 
 > Projet de laboratoire en cours de développement. Les résultats publiés concernent des environnements de démonstration ; ils ne constituent pas une mesure de performance en production.
 
+## Démo en ligne
+
+**[Quelle table peut-on supprimer sans rien casser ?](https://cnanaj-wq.github.io/enterprise-bi-discovery/)**
+
+Choisissez une table ou une vue : la page montre les vues qui s'arrêtent, directement et par ricochet, et les objets absents du graphe qui sont pourtant lus. Elle rejoue la collecte du 16 décembre 2026, en français et en anglais.
+
+Les données de la page sont produites par `scripts/generer_demo.py` à partir d'une collecte locale. Aucun nom de colonne, texte SQL ou identifiant de traitement n'est publié.
+
 ## Ce que le projet apporte
 
 | Fonctionnalité | Bénéfice attendu |

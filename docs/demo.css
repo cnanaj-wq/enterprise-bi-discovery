@@ -1,0 +1,61 @@
+/* Styles propres à cette démo : graphe des dépendances, verdict et objets hors graphe. */
+h1 { max-width: 26ch; }
+.petit { font-size: var(--t-l); overflow-wrap: anywhere; }
+.carte { margin-top: var(--s5); }
+.graphe { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 72px; align-items: center; }
+.colonne { display: grid; gap: 6px; position: relative; }
+#traits { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+#traits path { fill: none; stroke: var(--card-line); stroke-width: 1.5; }
+#traits .casse { stroke: var(--ko); stroke-width: 2.5; }
+#traits .amont { stroke: var(--ink-2); stroke-width: 2.5; }
+.carte label { position: relative; display: flex; align-items: center; min-height: 34px; padding: 3px var(--s3); border: 1px solid var(--line); background: var(--surface); font-size: var(--t-s); line-height: 1.25; overflow-wrap: anywhere; }
+.carte input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; transform: none; }
+.carte label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.carte label:has(input:checked) { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.carte label.casse { background: var(--ko-soft); border-color: var(--ko); color: var(--ko); font-weight: 500; }
+.carte label.amont { background: var(--info-soft); border-color: var(--ink-2); }
+.groupe { margin: var(--s6) 0 var(--s3); font: 600 var(--t-m)/1.4 var(--f-body); }
+.isoles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px var(--s3); }
+.legende { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); margin: var(--s5) 0 0; padding: 0; color: var(--muted); font-size: var(--t-s); }
+.legende li { display: flex; align-items: center; gap: var(--s2); }
+.legende i { width: 16px; height: 16px; border-radius: 4px; border: 1px solid; }
+.legende .choisi { background: var(--ink); border-color: var(--ink); }
+.legende .casse { background: var(--ko-soft); border-color: var(--ko); }
+.legende .amont { background: var(--info-soft); border-color: var(--ink-2); }
+
+/* Le titre du verdict reste visible pendant qu'on choisit plus bas dans la liste. */
+.verdict { display: contents; }
+#titre { position: sticky; top: 57px; z-index: 2; margin-top: var(--s5); padding: var(--s3) 0; background: var(--paper); }
+.detail { min-height: 6.5rem; overflow-wrap: anywhere; }
+.detail p + p { margin-top: var(--s2); }
+#faits { display: grid; grid-template-columns: 1fr auto; max-width: 640px; margin: var(--s5) 0 0; }
+#faits dt, #faits dd { margin: 0; padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+#faits dd { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
+#tableau th[scope="row"] { font-weight: 500; overflow-wrap: anywhere; }
+#tableau .lue td.n { font-weight: 600; }
+#tableau th:last-child, #tableau td:last-child { padding-left: var(--s6); }
+.mot { color: var(--muted); }
+#mesures { max-width: 640px; }
+#mesures th { font-weight: 400; }
+#mesures td { font-weight: 600; }
+
+.limites { max-width: 68ch; padding-left: 1.2em; margin: var(--s5) 0 0; }
+.limites li + li { margin-top: var(--s3); }
+
+@media (max-width: 860px) {
+  .detail { min-height: 11rem; }
+  .graphe { grid-template-columns: minmax(0, 1fr); row-gap: var(--s4); }
+  .colonne, .isoles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #traits { display: none; }
+  .carte label { min-height: 44px; padding: 3px var(--s2); font-size: var(--t-xs); }
+}
+@media (max-width: 600px) {
+  .isoles { gap: 6px; }
+  /* Sur téléphone, chaque ligne du tableau devient une fiche. */
+  #tableau, #tableau tbody, #tableau tr, #tableau th, #tableau td { display: block; min-width: 0; }
+  #tableau thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #tableau tr { padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+  #tableau tbody th, #tableau tbody td { padding: 2px 0; border: 0; }
+  #tableau tbody td { display: flex; justify-content: space-between; gap: var(--s4); text-align: right; }
+  #tableau tbody td::before { content: attr(data-titre); color: var(--muted); font-weight: 400; text-align: left; }
+}

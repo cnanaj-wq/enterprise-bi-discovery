@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr" data-theme="light" data-title-fr="Enterprise BI Discovery : la démo" data-title-en="Enterprise BI Discovery: the demo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Enterprise BI Discovery : la démo</title>
+<meta name="description" content="Démo interactive : choisissez une table ou une vue et voyez ce qui casse si elle disparaît, avec les dépendances et les lectures réellement observées. Données fictives.">
+<link rel="icon" href="socle/favicon.svg" type="image/svg+xml">
+<script src="socle/prefs.js"></script>
+<link rel="stylesheet" href="socle/socle.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<a class="skip" href="#contenu"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://cnanaj-wq.github.io/">Cédric NANA</a>
+    <nav data-label-fr="Sections de la démo" data-label-en="Demo sections">
+      <a href="#impact"><span lang="fr">Impact</span><span lang="en">Impact</span></a>
+      <a href="#absents"><span lang="fr">Hors graphe</span><span lang="en">Off the graph</span></a>
+      <a href="#collecte"><span lang="fr">Collecte</span><span lang="en">Collection</span></a>
+      <a href="#limites"><span lang="fr">Limites</span><span lang="en">Limits</span></a>
+    </nav>
+    <button class="tool" type="button" data-theme-bouton data-label-fr="Changer entre thème clair et sombre" data-label-en="Switch between light and dark theme"><span lang="fr">Thème</span><span lang="en">Theme</span></button>
+    <button class="tool" type="button" data-langue><span lang="fr">English</span><span lang="en">Français</span></button>
+  </div>
+</header>
+
+<div class="nature"><p class="wrap">
+  <span lang="fr">Données d'une entreprise fictive. L'inventaire et l'historique viennent d'une vraie collecte dans BigQuery, le 16 décembre 2026.</span>
+  <span lang="en">Data from a fictional company. The inventory and history come from a real BigQuery collection on 16 December 2026.</span>
+</p></div>
+
+<main id="contenu">
+<section id="impact">
+  <div class="wrap">
+    <h1><span lang="fr">Quelle table peut-on supprimer sans rien casser ?</span><span lang="en">Which table can be deleted without breaking anything?</span></h1>
+    <p class="lead"><span lang="fr">Avant une migration, il faut trier ce qu'on garde. Choisissez une table ou une vue : la page montre ce qui s'arrête si elle disparaît.</span><span lang="en">Before a migration, you have to sort what to keep. Choose a table or a view: the page shows what stops working if it disappears.</span></p>
+    <noscript><p>Cette démo a besoin de JavaScript. Le schéma complet des dépendances est dans le README du dépôt.</p></noscript>
+    <div class="verdict" aria-live="polite">
+      <h2 class="petit" id="titre"></h2>
+      <div class="detail"><p id="texte"></p><p id="suite"></p></div>
+    </div>
+    <fieldset class="choix carte" id="carte">
+      <legend><span lang="fr">Tables et vues reliées</span><span lang="en">Linked tables and views</span></legend>
+      <div class="graphe" id="graphe"><svg id="traits" aria-hidden="true"></svg></div>
+      <h2 class="groupe"><span lang="fr">Absentes du graphe</span><span lang="en">Off the graph</span></h2>
+      <div class="isoles" id="isoles"></div>
+    </fieldset>
+    <ul class="legende">
+      <li><i class="choisi"></i><span lang="fr">Supprimée</span><span lang="en">Deleted</span></li>
+      <li><i class="casse"></i><span lang="fr">Ne fonctionne plus</span><span lang="en">Stops working</span></li>
+      <li><i class="amont"></i><span lang="fr">Utilisée par l'objet choisi</span><span lang="en">Used by the chosen object</span></li>
+    </ul>
+    <dl id="faits"></dl>
+  </div>
+</section>
+
+<section id="absents">
+  <div class="wrap">
+    <h2 id="titreAbsents"></h2>
+    <p class="lead"><span lang="fr">Le graphe ne connaît que les liens écrits dans les vues. L'historique des traitements montre aussi qui est lu par autre chose : un rapport, un script ou une personne.</span><span lang="en">The graph only knows the links written in views. The job history also shows what is read by something else: a report, a script or a person.</span></p>
+    <div class="defile"><table id="tableau">
+      <thead><tr>
+        <th scope="col"><span lang="fr">Objet</span><span lang="en">Object</span></th>
+        <th scope="col" class="n"><span lang="fr">Lectures en 90 jours</span><span lang="en">Reads in 90 days</span></th>
+        <th scope="col" class="n"><span lang="fr">Dernière lecture</span><span lang="en">Last read</span></th>
+        <th scope="col"><span lang="fr">Que faire</span><span lang="en">What to do</span></th>
+      </tr></thead><tbody></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="collecte">
+  <div class="wrap">
+    <h2 id="titreCollecte"></h2>
+    <p class="lead"><span lang="fr">L'outil lit le catalogue et l'historique de BigQuery. Il ne lit pas le contenu des tables.</span><span lang="en">The tool reads the BigQuery catalogue and history. It does not read the content of the tables.</span></p>
+    <div class="defile"><table id="mesures"><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section id="limites">
+  <div class="wrap">
+    <h2><span lang="fr">Ce que l'outil ne peut pas décider seul</span><span lang="en">What the tool cannot decide on its own</span></h2>
+    <ul class="limites">
+      <li><span lang="fr">Aucune trace d'usage ne prouve pas qu'une table est inutile. Elle peut servir une fois par an, ou à une personne dont les accès ne sont pas visibles.</span><span lang="en">No trace of use does not prove that a table is useless. It may be used once a year, or by someone whose access is not visible.</span></li>
+      <li><span lang="fr">Les dépendances sont déduites du code des vues. Celles des rapports et des scripts n'y figurent pas.</span><span lang="en">Dependencies are deduced from the code of the views. Those of reports and scripts are not included.</span></li>
+      <li><span lang="fr">Dans ce relevé, BigQuery attribue les lectures aux tables, pas aux vues. L'usage direct d'une vue n'est donc pas mesuré.</span><span lang="en">In this record, BigQuery attributes reads to tables, not to views. Direct use of a view is therefore not measured.</span></li>
+      <li id="limiteSource"></li>
+      <li><span lang="fr">Le projet couvre BigQuery. Les connecteurs Looker, Qlik Cloud, Power BI et SAS Viya restent à développer.</span><span lang="en">The project covers BigQuery. The Looker, Qlik Cloud, Power BI and SAS Viya connectors are still to be developed.</span></li>
+      <li><span lang="fr">Ces chiffres viennent d'un laboratoire. Ils ne mesurent pas une performance en production.</span><span lang="en">These figures come from a lab. They do not measure performance in production.</span></li>
+    </ul>
+    <div class="actions">
+      <a class="btn btn-ink" href="https://github.com/cnanaj-wq/enterprise-bi-discovery"><span lang="fr">Voir le code sur GitHub</span><span lang="en">See the code on GitHub</span></a>
+      <a class="btn" href="https://cnanaj-wq.github.io/#projets"><span lang="fr">Voir les autres projets</span><span lang="en">See the other projects</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pied"><div class="wrap"><p>
+  <span lang="fr">Cédric NANA, consultant senior BI &amp; Data. Démonstration réalisée sur des données synthétiques.</span>
+  <span lang="en">Cédric NANA, senior BI &amp; Data consultant. Demonstration built on synthetic data.</span>
+</p></div></footer>
+
+<script src="socle/vendor/motion.js"></script>
+<script src="socle/socle.js"></script>
+<script src="donnees.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
